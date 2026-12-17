@@ -98,14 +98,17 @@
 
     /* Clean Top Header */
     .top-bar {
+      min-height: 9%;
       height: 9.5%;
-      padding: 0.45% 1.4%;
-      display: flex; align-items: center; justify-content: space-between; gap: 1cqw;
+      padding: 0.4% 1.2%;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.6cqw;
       border-bottom: 3px solid var(--ink);
       background: linear-gradient(180deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.38) 100%);
       box-shadow: 0 3px 0 rgba(30, 27, 24, 0.08);
+      overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
     }
-    .nav-group { display: flex; align-items: center; gap: 0.5cqw; }
+    .top-bar::-webkit-scrollbar { display: none; }
+    .nav-group { display: flex; align-items: center; gap: 0.4cqw; flex-shrink: 0; }
 
     .game-title-wrap {
       display: flex; align-items: center; gap: 0.55cqw;
@@ -205,10 +208,11 @@
       padding: 0.65cqw;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      grid-template-rows: repeat(2, 1fr);
+      grid-auto-rows: minmax(0, 1fr);
       gap: 0.55cqw;
       background: var(--panel-deep);
       border-radius: 0 0 11px 11px;
+      overflow-y: auto; overscroll-behavior: contain;
     }
     .biome-grid.hidden { display: none; }
 
@@ -253,9 +257,10 @@
       flex: 1; min-height: 0;
       background: var(--panel-deep);
       padding: 0.45cqw 0.6cqw;
-      display: flex; flex-direction: column; justify-content: space-between;
+      display: flex; flex-direction: column; justify-content: flex-start;
       gap: 0.32cqw;
       border-radius: 0 0 11px 11px;
+      overflow-y: auto; overscroll-behavior: contain;
     }
 
     .biome-nav {
@@ -317,8 +322,8 @@
 
     /* 4 Trophic Slider Rows */
     .slider-list {
-      display: flex; flex-direction: column; gap: 0.1cqw;
-      flex: 1; justify-content: center;
+      display: flex; flex-direction: column; gap: 0.18cqw;
+      flex: 1 0 auto; justify-content: flex-start;
     }
     .chain-arrow {
       text-align: center;
@@ -339,7 +344,7 @@
       border-radius: 9px;
       padding: 0.22cqw 0.45cqw;
       display: grid;
-      grid-template-columns: 2cqw 1fr 5.4cqw;
+      grid-template-columns: 2cqw minmax(0, 1fr) auto;
       align-items: center;
       gap: 0.42cqw;
     }
@@ -443,7 +448,9 @@
     .speech-bubble {
       position: relative;
       flex: 1;
+      min-height: 0;
       max-height: 96%;
+      overflow: hidden;
       background: #ffffff;
       color: var(--ink);
       border: 3px solid var(--ink);
@@ -644,6 +651,17 @@
       background: #0f172a; padding: 0.65cqw 0.8cqw;
       display: flex; flex-direction: column; gap: 0.45cqw;
       border-radius: 0 0 11px 11px;
+      flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    }
+    .sim-body, .biome-grid, .arcade-body, .modal-content, .speech-text {
+      scrollbar-width: thin;
+      scrollbar-color: #475569 transparent;
+    }
+    .sim-body::-webkit-scrollbar, .biome-grid::-webkit-scrollbar, .arcade-body::-webkit-scrollbar, .modal-content::-webkit-scrollbar, .speech-text::-webkit-scrollbar {
+      width: 6px; height: 6px;
+    }
+    .sim-body::-webkit-scrollbar-thumb, .biome-grid::-webkit-scrollbar-thumb, .arcade-body::-webkit-scrollbar-thumb, .modal-content::-webkit-scrollbar-thumb, .speech-text::-webkit-scrollbar-thumb {
+      background: #475569; border-radius: 99px;
     }
     .arcade-hud {
       display: flex; align-items: center; justify-content: space-between; gap: 0.5cqw;
