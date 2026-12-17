@@ -1,0 +1,18 @@
+{
+  "name": "Lab Ekosistem 16-Bit",
+  "short_name": "LabEkosistem",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0f172a",
+  "theme_color": "#1e3a5f",
+  "description": "Simulasi Rantai Makanan 10 Bioma & Kuis Detektif Ekosistem oleh Pak Rizki (ReezApps)",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
